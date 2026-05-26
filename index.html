@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مدرسة القمة الدولية</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Cairo", Arial, sans-serif;
+    }
+
+    body {
+      background: #f7f9fc;
+      color: #102033;
+      line-height: 1.8;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: min(1180px, 92%);
+      margin: auto;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.06);
+    }
+
+    nav {
+      height: 78px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 26px;
+      font-weight: 900;
+      color: #0b3d91;
+    }
+
+    .logo span {
+      color: #f5a400;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 26px;
+      font-weight: 700;
+      color: #30445c;
+    }
+
+    .nav-links a:hover {
+      color: #0b3d91;
+    }
+
+    .nav-btn {
+      background: #0b3d91;
+      color: white;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-weight: 800;
+      box-shadow: 0 10px 25px rgba(11,61,145,0.25);
+    }
+
+    .hero {
+      min-height: 88vh;
+      display: grid;
+      align-items: center;
+      background: radial-gradient(circle at top right, #dbeafe, transparent 35%), linear-gradient(135deg, #ffffff 0%, #eef5ff 100%);
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 50px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #fff3d6;
+      color: #9b6400;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-weight: 800;
+      margin-bottom: 22px;
+    }
+
+    .hero h1 {
+      font-size: clamp(38px, 6vw, 72px);
+      line-height: 1.15;
+      margin-bottom: 24px;
+      color: #071a33;
+    }
+
+    .hero h1 span {
+      color: #0b3d91;
+    }
+
+    .hero p {
+      font-size: 21px;
+      color: #4d6078;
+      max-width: 630px;
+      margin-bottom: 32px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+      margin-bottom: 32px;
+    }
+
+    .primary-btn,
+    .secondary-btn {
+      padding: 15px 28px;
+      border-radius: 16px;
+      font-size: 17px;
+      font-weight: 900;
+      cursor: pointer;
+      border: none;
+    }
+
+    .primary-btn {
+      background: linear-gradient(135deg, #0b3d91, #1769ff);
+      color: white;
+      box-shadow: 0 18px 35px rgba(23,105,255,0.28);
+    }
+
+    .secondary-btn {
+      background: white;
+      color: #0b3d91;
+      border: 2px solid #d7e5ff;
+    }
+
+    .trust {
+      display: flex;
+      gap: 25px;
+      flex-wrap: wrap;
+      color: #3c5068;
+      font-weight: 800;
+    }
+
+    .hero-card {
+      background: white;
+      border-radius: 36px;
+      padding: 24px;
+      box-shadow: 0 30px 80px rgba(13, 48, 91, 0.16);
+      position: relative;
+    }
+
+    .hero-image {
+      height: 510px;
+      border-radius: 28px;
+      background: linear-gradient(rgba(11,61,145,0.2), rgba(11,61,145,0.45)), url('https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&w=1200&q=80') center/cover;
+      display: flex;
+      align-items: end;
+      padding: 24px;
+      color: white;
+    }
+
+    .floating-box {
+      background: rgba(255,255,255,0.96);
+      color: #102033;
+      border-radius: 24px;
+      padding: 20px;
+      width: 100%;
+      box-shadow: 0 16px 40px rgba(0,0,0,0.18);
+    }
+
+    .floating-box strong {
+      color: #0b3d91;
+      font-size: 30px;
+    }
+
+    section {
+      padding: 90px 0;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 55px;
+    }
+
+    .section-title span {
+      color: #f5a400;
+      font-weight: 900;
+    }
+
+    .section-title h2 {
+      font-size: clamp(30px, 4vw, 48px);
+      color: #071a33;
+      margin-bottom: 14px;
+    }
+
+    .section-title p {
+      color: #5a6e86;
+      font-size: 18px;
+    }
+
+    .features-grid,
+    .programs-grid,
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 22px;
+    }
+
+    .feature,
+    .program,
+    .stat,
+    .testimonial,
+    .form-box {
+      background: white;
+      border-radius: 28px;
+      padding: 30px;
+      box-shadow: 0 14px 40px rgba(0,0,0,0.06);
+      transition: 0.3s;
+    }
+
+    .feature:hover,
+    .program:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 22px 55px rgba(0,0,0,0.1);
+    }
+
+    .icon {
+      width: 58px;
+      height: 58px;
+      border-radius: 18px;
+      display: grid;
+      place-items: center;
+      background: #eaf2ff;
+      color: #0b3d91;
+      font-size: 28px;
+      margin-bottom: 18px;
+    }
+
+    .feature h3,
+    .program h3 {
+      font-size: 22px;
+      margin-bottom: 10px;
+    }
+
+    .feature p,
+    .program p {
+      color: #5a6e86;
+    }
+
+    .programs {
+      background: #071a33;
+      color: white;
+    }
+
+    .programs .section-title h2,
+    .programs .section-title p {
+      color: white;
+    }
+
+    .program {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.12);
+      color: white;
+    }
+
+    .program p {
+      color: #c9d6e7;
+    }
+
+    .stats-grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .stat {
+      text-align: center;
+    }
+
+    .stat strong {
+      font-size: 46px;
+      color: #0b3d91;
+      display: block;
+    }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .testimonial p {
+      color: #4d6078;
+      margin-bottom: 18px;
+    }
+
+    .testimonial strong {
+      color: #0b3d91;
+    }
+
+    .admission {
+      background: linear-gradient(135deg, #0b3d91, #071a33);
+      color: white;
+    }
+
+    .admission-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 50px;
+      align-items: center;
+    }
+
+    .admission h2 {
+      font-size: clamp(34px, 5vw, 58px);
+      line-height: 1.25;
+      margin-bottom: 22px;
+    }
+
+    .admission p {
+      color: #dbe8ff;
+      font-size: 19px;
+      margin-bottom: 26px;
+    }
+
+    form {
+      display: grid;
+      gap: 14px;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      padding: 15px 16px;
+      border: 1px solid #dce6f5;
+      border-radius: 14px;
+      font-size: 16px;
+      outline: none;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: #1769ff;
+    }
+
+    .form-box h3 {
+      color: #071a33;
+      font-size: 28px;
+      margin-bottom: 16px;
+    }
+
+    .full-btn {
+      width: 100%;
+      background: #f5a400;
+      color: #071a33;
+      border: none;
+      padding: 16px;
+      border-radius: 14px;
+      font-weight: 900;
+      font-size: 17px;
+      cursor: pointer;
+    }
+
+    footer {
+      background: #061224;
+      color: white;
+      padding: 38px 0;
+      text-align: center;
+    }
+
+    .mobile-menu {
+      display: none;
+      font-size: 30px;
+      cursor: pointer;
+    }
+
+    @media (max-width: 950px) {
+      .hero-grid,
+      .admission-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .features-grid,
+      .programs-grid,
+      .stats-grid,
+      .testimonials-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .nav-links,
+      .nav-btn {
+        display: none;
+      }
+
+      .mobile-menu {
+        display: block;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .features-grid,
+      .programs-grid,
+      .stats-grid,
+      .testimonials-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-image {
+        height: 390px;
+      }
+
+      section {
+        padding: 65px 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <nav>
+        <div class="logo">القمة<span>.</span></div>
+        <div class="nav-links">
+          <a href="#about">عن المدرسة</a>
+          <a href="#features">المميزات</a>
+          <a href="#programs">البرامج</a>
+          <a href="#admission">التسجيل</a>
+        </div>
+        <a href="#admission" class="nav-btn">سجّل الآن</a>
+        <div class="mobile-menu">☰</div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="about">
+      <div class="container hero-grid">
+        <div>
+          <div class="badge">🚀 التسجيل مفتوح للعام الدراسي الجديد</div>
+          <h1>مدرسة خاصة تصنع <span>طلاب المستقبل</span></h1>
+          <p>
+            تعليم عصري، بيئة آمنة، متابعة يومية، وبرامج ذكية تساعد كل طالب يطلع أفضل نسخة من نفسه.
+          </p>
+          <div class="hero-actions">
+            <button class="primary-btn" onclick="scrollToAdmission()">احجز مقعد لطفلك</button>
+            <button class="secondary-btn">شاهد الجولة الافتراضية</button>
+          </div>
+          <div class="trust">
+            <div>⭐ 4.9 تقييم الأهالي</div>
+            <div>🎓 كادر مؤهل</div>
+            <div>🚌 مواصلات آمنة</div>
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <div class="hero-image">
+            <div class="floating-box">
+              <strong>+950</strong>
+              <p>طالب وطالبة ضمن بيئة تعليمية حديثة ومتابعة أكاديمية دقيقة.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="container">
+        <div class="section-title">
+          <span>ليش تختارونا؟</span>
+          <h2>مدرسة مش عادية… تجربة كاملة</h2>
+          <p>كل شيء مصمم حتى يرتاح ولي الأمر ويتطور الطالب.</p>
+        </div>
+
+        <div class="features-grid">
+          <div class="feature">
+            <div class="icon">📚</div>
+            <h3>منهاج قوي</h3>
+            <p>خطة تعليمية متوازنة تجمع بين المنهاج الرسمي والمهارات العملية.</p>
+          </div>
+          <div class="feature">
+            <div class="icon">👩‍🏫</div>
+            <h3>معلمون محترفون</h3>
+            <p>كادر تدريسي مختار بعناية مع تدريب مستمر وأساليب حديثة.</p>
+          </div>
+          <div class="feature">
+            <div class="icon">📱</div>
+            <h3>متابعة رقمية</h3>
+            <p>بوابة للأهالي لمتابعة العلامات، الحضور، الواجبات، والإشعارات.</p>
+          </div>
+          <div class="feature">
+            <div class="icon">🛡️</div>
+            <h3>بيئة آمنة</h3>
+            <p>مرافق مراقبة ومنظمة مع اهتمام بالسلوك والصحة النفسية.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="programs" id="programs">
+      <div class="container">
+        <div class="section-title">
+          <span>برامجنا</span>
+          <h2>تعليم يناسب كل مرحلة</h2>
+          <p>من الروضة حتى الثانوية، كل مرحلة إلها خطة واضحة.</p>
+        </div>
+
+        <div class="programs-grid">
+          <div class="program">
+            <div class="icon">🌈</div>
+            <h3>رياض الأطفال</h3>
+            <p>تعلّم باللعب، لغة، مهارات اجتماعية، وأنشطة إبداعية يومية.</p>
+          </div>
+          <div class="program">
+            <div class="icon">✏️</div>
+            <h3>المرحلة الأساسية</h3>
+            <p>تأسيس قوي في العربية، الإنجليزية، الرياضيات، والعلوم.</p>
+          </div>
+          <div class="program">
+            <div class="icon">🔬</div>
+            <h3>المرحلة العليا</h3>
+            <p>مختبرات، مشاريع، تفكير نقدي، وتحضير أكاديمي متقدم.</p>
+          </div>
+          <div class="program">
+            <div class="icon">💻</div>
+            <h3>مهارات المستقبل</h3>
+            <p>برمجة، روبوتكس، ذكاء اصطناعي، ريادة أعمال، وخطابة.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container stats-grid">
+        <div class="stat">
+          <strong data-target="950">0</strong>
+          <p>طالب وطالبة</p>
+        </div>
+        <div class="stat">
+          <strong data-target="68">0</strong>
+          <p>معلم ومعلمة</p>
+        </div>
+        <div class="stat">
+          <strong data-target="24">0</strong>
+          <p>نشاط سنوي</p>
+        </div>
+        <div class="stat">
+          <strong data-target="97">0</strong>
+          <p>% رضا الأهالي</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-title">
+          <span>آراء الأهالي</span>
+          <h2>كلام الناس هو أقوى إعلان</h2>
+        </div>
+
+        <div class="testimonials-grid">
+          <div class="testimonial">
+            <p>“أول مرة بحس ابني رايح المدرسة مبسوط وراجع فاهم شو أخذ.”</p>
+            <strong>أم آدم</strong>
+          </div>
+          <div class="testimonial">
+            <p>“التواصل مع الإدارة والمعلمين ممتاز، وكل شيء واضح عبر البوابة.”</p>
+            <strong>والد ليان</strong>
+          </div>
+          <div class="testimonial">
+            <p>“المدرسة مهتمة بالشخصية، مش بس العلامات. فرق كبير.”</p>
+            <strong>أم كريم</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="admission" id="admission">
+      <div class="container admission-grid">
+        <div>
+          <h2>افتح التسجيل وخلي الأهالي يعبّوا الطلب أونلاين</h2>
+          <p>
+            هذا النموذج هو قلب الصفحة: الهدف منه يجمع Leads من الأهالي المهتمين ويحوّل الموقع لمصدر مبيعات فعلي.
+          </p>
+          <button class="secondary-btn">حمّل البروشور</button>
+        </div>
+
+        <div class="form-box">
+          <h3>طلب تسجيل سريع</h3>
+          <form onsubmit="submitForm(event)">
+            <input type="text" placeholder="اسم ولي الأمر" required />
+            <input type="tel" placeholder="رقم الهاتف" required />
+            <input type="text" placeholder="اسم الطالب" required />
+            <select required>
+              <option value="">اختر المرحلة</option>
+              <option>رياض الأطفال</option>
+              <option>المرحلة الأساسية</option>
+              <option>المرحلة العليا</option>
+              <option>الثانوية</option>
+            </select>
+            <textarea rows="4" placeholder="ملاحظات إضافية"></textarea>
+            <button class="full-btn" type="submit">أرسل الطلب الآن</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>© 2026 مدرسة القمة الدولية — تعليم يليق بالمستقبل</p>
+    </div>
+  </footer>
+
+  <script>
+    function scrollToAdmission() {
+      document.getElementById('admission').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function submitForm(event) {
+      event.preventDefault();
+      alert('تم استلام طلبك بنجاح! سيتواصل معك فريق القبول قريباً.');
+      event.target.reset();
+    }
+
+    const counters = document.querySelectorAll('[data-target]');
+    let counted = false;
+
+    function animateCounters() {
+      if (counted) return;
+      const statsSection = counters[0].closest('section');
+      const rect = statsSection.getBoundingClientRect();
+
+      if (rect.top < window.innerHeight - 120) {
+        counters.forEach(counter => {
+          const target = Number(counter.dataset.target);
+          let current = 0;
+          const increment = Math.ceil(target / 55);
+
+          const timer = setInterval(() => {
+            current += increment;
+            if (current >= target) {
+              counter.textContent = target;
+              clearInterval(timer);
+            } else {
+              counter.textContent = current;
+            }
+          }, 22);
+        });
+        counted = true;
+      }
+    }
+
+    window.addEventListener('scroll', animateCounters);
+    animateCounters();
+  </script>
+</body>
+</html>
